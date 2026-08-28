@@ -135,6 +135,7 @@ button{ font-family:inherit; cursor:pointer; border:none; background:none; color
   margin-top:32px; max-width:520px; margin-left:auto; margin-right:auto;
 }
 .intro-tagline b{ color:var(--ink); font-weight:600; }
+.intro-highlight{ margin-top:18px; font-family:var(--f-hud); font-weight:700; font-size:13px; letter-spacing:0.18em; color:var(--violet); text-transform:uppercase; }
 .intro-stats{ display:flex; gap:48px; justify-content:center; margin-top:44px; flex-wrap:wrap; }
 .intro-stat-num{ font-family:var(--f-display); font-size:44px; color:var(--cyan); line-height:1; }
 .intro-stat-num.violet{ color:var(--violet); }
@@ -685,6 +686,7 @@ body.cinematic .letterbox-top, body.cinematic .letterbox-bottom{ height:6vh; }
     <div class="intro-name h-display slam glow" id="introNameSlam">PURNA SAI</div>
     <div class="intro-role reveal" style="--stagger:2">SOFTWARE DEVELOPER</div>
     <p class="intro-tagline reveal" style="--stagger:3"><b>Building today's projects.</b><br>Preparing tomorrow's systems.</p>
+    <div class="intro-highlight">3+ INTERNSHIPS</div>
     <div class="intro-stats reveal" id="introStats" style="--stagger:4"></div>
     <div class="scroll-cue reveal" style="--stagger:5">SCROLL TO BEGIN<div class="chevron"></div></div>
   </div>
@@ -921,6 +923,7 @@ const CONFIG = {
     nextMission: "Jarvis AI",
     flagship: "DelayGuard",
     projectsPlus: "3+",
+    internshipsPlus: "3+",
   },
   projects: [
     {
@@ -1072,6 +1075,7 @@ function renderStats(){
     <div><div class="intro-stat-num">${String(CONFIG.stats.missionsCompleted).padStart(2,'0')}</div><div class="intro-stat-label">Completed Missions</div></div>
     <div><div class="intro-stat-num violet">01</div><div class="intro-stat-label">Next Mission</div></div>
     <div><div class="intro-stat-num">${CONFIG.stats.projectsPlus}</div><div class="intro-stat-label">Projects</div></div>
+    <div><div class="intro-stat-num violet">${CONFIG.stats.internshipsPlus}</div><div class="intro-stat-label">Internships</div></div>
   `;
 }
 
