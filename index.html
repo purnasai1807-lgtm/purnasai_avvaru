@@ -880,10 +880,8 @@ body.cinematic .letterbox-top, body.cinematic .letterbox-bottom{ height:6vh; }
     </div>
     <div class="system-grid">
       <div class="system-panel"><h3>Player Level</h3><div class="level-row"><div class="level-number" id="playerLevel">07</div><div><div class="xp-track"><span class="xp-fill" id="xpFill" style="width:72%"></span></div><div class="xp-copy" id="xpCopy">7,200 / 10,000 XP</div></div></div></div>
-      <div class="system-panel"><h3>GitHub Activity</h3><div class="api-row"><span class="api-status" id="githubStatus">CONNECTING...</span><a class="btn btn-ghost" href="https://github.com/purnasai1807-lgtm" target="_blank" rel="noopener">OPEN PROFILE</a></div><ul class="activity-list" id="githubActivity"><li>Loading public activity...</li></ul></div>
       <div class="system-panel"><h3>Tech Proficiency</h3><div class="proficiency-list" id="proficiencyList"></div></div>
-      <div class="system-panel"><h3>Career Tools</h3><p>Recruiter-ready profile actions and preferences.</p><div class="btn-row"><a class="btn btn-primary" href="resume.pdf" download>DOWNLOAD RESUME</a><a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener">VIEW RESUME</a><button class="btn btn-outline" id="themeToggle" type="button">TOGGLE THEME</button></div><div class="btn-row"><a class="btn btn-ghost" href="https://www.codechef.com/users/purna_sai_07" target="_blank" rel="noopener">CODECHEF PROFILE</a></div></div>
-      <div class="system-panel"><h3>Hire Me</h3><form class="contact-form" id="contactForm"><input name="name" required placeholder="YOUR NAME" aria-label="Your name"><input name="email" type="email" required placeholder="YOUR EMAIL" aria-label="Your email"><textarea name="message" required placeholder="MISSION BRIEF" aria-label="Message"></textarea><button class="btn btn-primary" type="submit">SEND MISSION BRIEF</button><p id="contactFeedback" aria-live="polite"></p></form></div>
+      <div class="system-panel"><h3>Career Tools</h3><p>Resume and portfolio preferences.</p><div class="btn-row"><a class="btn btn-primary" href="resume.html" download="Purna-Sai-Resume.html">DOWNLOAD RESUME</a><a class="btn btn-outline" href="resume.html" target="_blank" rel="noopener">VIEW RESUME</a><button class="btn btn-outline" id="themeToggle" type="button">TOGGLE THEME</button></div><div class="btn-row"><a class="btn btn-ghost" href="https://www.codechef.com/users/purna_sai_07" target="_blank" rel="noopener">CODECHEF PROFILE</a></div></div>
       <div class="system-panel"><h3>Portfolio AI</h3><p id="chatAnswer">Ask about projects, skills, or experience.</p><form class="contact-form" id="chatForm"><input id="chatInput" placeholder="ASK ABOUT PURNA SAI" aria-label="Ask about portfolio"><button class="btn btn-outline" type="submit">ASK JARVIS</button></form></div>
     </div>
   </div>
@@ -1340,15 +1338,6 @@ function initSystems(){
   });
   if(localStorage.getItem('portfolio-theme') === 'light') document.body.classList.add('theme-light');
 
-  document.getElementById('contactForm').addEventListener('submit', e=>{
-    e.preventDefault();
-    const data = new FormData(e.target);
-    const subject = encodeURIComponent(`Portfolio inquiry from ${data.get('name')}`);
-    const body = encodeURIComponent(`${data.get('message')}\n\nReply to: ${data.get('email')}`);
-    window.location.href = `mailto:${CONFIG.contact.email}?subject=${subject}&body=${body}`;
-    document.getElementById('contactFeedback').textContent = 'Opening your email client...';
-  });
-
   document.getElementById('chatForm').addEventListener('submit', e=>{
     e.preventDefault();
     const question = document.getElementById('chatInput').value.toLowerCase();
@@ -1360,16 +1349,6 @@ function initSystems(){
     document.getElementById('chatAnswer').textContent = answer;
   });
 
-  fetch('https://api.github.com/users/purnasai1807-lgtm/events/public')
-    .then(response=>{ if(!response.ok) throw new Error('GitHub unavailable'); return response.json(); })
-    .then(events=>{
-      document.getElementById('githubStatus').textContent = 'ONLINE · PUBLIC API';
-      document.getElementById('githubActivity').innerHTML = events.slice(0,4).map(event=>`<li>${event.type.replace('Event','')} · ${event.repo.name}</li>`).join('') || '<li>No recent public activity.</li>';
-    })
-    .catch(()=>{
-      document.getElementById('githubStatus').textContent = 'PROFILE LINK READY';
-      document.getElementById('githubActivity').innerHTML = '<li>Live activity is unavailable right now. Open the profile for the latest work.</li>';
-    });
 }
 
 // ---- Callout + contact ----
