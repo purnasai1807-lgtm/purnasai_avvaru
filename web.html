@@ -167,7 +167,7 @@ button{ font-family:inherit; cursor:pointer; border:none; background:none; color
 
 /* ============================= GAME MENU SIDEBAR ============================= */
 #sidebar{
-  position:fixed; top:0; left:0; bottom:0; width:230px; z-index:800;
+  position:absolute; top:0; left:0; width:230px; min-height:100vh; z-index:800;
   background:linear-gradient(180deg, rgba(6,8,16,0.92), rgba(6,8,16,0.82));
   border-right:1px solid var(--hairline); backdrop-filter:blur(10px);
   display:flex; flex-direction:column; padding:20px 0 18px;
@@ -574,7 +574,7 @@ footer{ text-align:center; padding:32px; font-family:var(--f-mono); font-size:11
   position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.85;
 }
 /* content sits above the 3D canvas */
-#pageWrap, #sidebar, #hud, .modal-overlay, .flash, .letterbox-top, .letterbox-bottom{ position:relative; }
+#pageWrap, #hud, .modal-overlay, .flash, .letterbox-top, .letterbox-bottom{ position:relative; }
 #pageWrap{ position:relative; z-index:1; }
 section{ position:relative; z-index:1; }
 
